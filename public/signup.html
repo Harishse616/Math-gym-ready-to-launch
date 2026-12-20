@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Create account — Math Gym</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/auth.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Math Gym home">
+      <span class="brand-mark" aria-hidden="true">+</span><span>Math Gym</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div id="guest-nav" class="hidden">
+        <a href="/login.html">Sign in</a>
+        <a class="nav-primary" href="/signup.html">Create account</a>
+      </div>
+      <div id="user-nav" class="hidden">
+        <a href="/">Practice</a>
+        <a href="/progress.html">Progress</a>
+        <a href="/profile.html">Profile</a>
+        <button class="nav-button" id="logout-button" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+  <main class="main-narrow">
+    <section class="intro">
+      <p class="eyebrow">Start practicing</p>
+      <h1>Create your account.</h1>
+      <p class="subtitle">Your progress is saved to your account, so you can pick up on another device.</p>
+    </section>
+    <section class="card">
+      <form class="form-stack" id="signup-form">
+        <div class="field-group">
+          <label for="name">Your name</label>
+          <input class="field" id="name" name="name" type="text" autocomplete="name" required minlength="1" maxlength="60">
+        </div>
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <input class="field" id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        </div>
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input class="field" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+          <p class="field-help">Use at least 8 characters.</p>
+        </div>
+        <div class="field-group">
+          <label for="grade">Current grade</label>
+          <select class="field" id="grade" name="grade" required>
+            <option value="1">Grade 1</option>
+            <option value="2">Grade 2</option>
+            <option value="3">Grade 3</option>
+            <option value="4">Grade 4</option>
+            <option value="5" selected>Grade 5</option>
+            <option value="6">Grade 6</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9" disabled>Grade 9 — Coming soon</option>
+            <option value="10" disabled>Grade 10 — Coming soon</option>
+          </select>
+        </div>
+        <button class="primary-button full-button" id="auth-submit" type="submit">Create account</button>
+        <p class="feedback error" id="auth-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="form-bottom">Already have an account? <a class="text-link" href="/login.html">Sign in</a></p>
+    </section>
+  </main>
+  <p class="feedback error" id="global-status" role="status" aria-live="polite"></p>
+</body>
+</html>

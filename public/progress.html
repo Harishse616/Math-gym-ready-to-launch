@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf2">
+  <title>Your progress — Math Gym</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/progress.js" defer></script>
+</head>
+<body class="dashboard-page" data-auth-required="true">
+  <header class="topbar dashboard-topbar">
+    <a class="brand" href="/" aria-label="Math Gym home">
+      <span class="brand-mark dashboard-brand-mark" aria-hidden="true">M</span><span>Math Gym</span>
+    </a>
+    <nav class="site-nav dashboard-nav" aria-label="Main navigation">
+      <div id="guest-nav" class="hidden">
+        <a href="/login.html">Sign in</a>
+        <a class="nav-primary" href="/signup.html">Create account</a>
+      </div>
+      <div id="user-nav" class="hidden">
+        <a href="/">Practice lab</a>
+        <span class="nav-grade" id="nav-grade">Grade —</span>
+        <a class="nav-current" href="/progress.html" aria-current="page">Progress</a>
+        <a class="nav-profile" href="/profile.html">Profile</a>
+        <span class="user-avatar" id="user-avatar" aria-hidden="true">S</span>
+        <span class="nav-student-name" id="nav-student-name">Student</span>
+        <button class="nav-button dashboard-logout" id="logout-button" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-heading">
+      <div>
+        <p class="eyebrow">Your learning trail</p>
+        <h1><span id="student-name">Your</span>'s progress</h1>
+      </div>
+      <div class="dashboard-heading-action">
+        <span id="round-count-note">0 rounds</span>
+        <a class="dashboard-link" href="/">← Browse practice</a>
+      </div>
+    </section>
+
+    <section class="overview-grid" aria-label="Overall progress">
+      <article class="overview-card overview-accuracy">
+        <span class="overview-icon" aria-hidden="true">🎯</span>
+        <div class="accuracy-ring" id="accuracy-ring" role="img" aria-label="Overall accuracy 0%">
+          <span id="overall-accuracy">0%</span>
+        </div>
+        <div>
+          <p class="metric-kicker">Overall accuracy</p>
+          <p class="overview-copy" id="accuracy-message">Every expert started here! Keep going 💪</p>
+        </div>
+      </article>
+      <article class="overview-card overview-questions">
+        <span class="overview-icon" aria-hidden="true">✅</span>
+        <div>
+          <p class="metric-kicker">Questions answered</p>
+          <p class="overview-number" id="total-questions">0</p>
+        </div>
+      </article>
+      <article class="overview-card overview-strongest">
+        <span class="overview-icon" aria-hidden="true">🏆</span>
+        <div>
+          <p class="metric-kicker">Strongest operation</p>
+          <p class="overview-number overview-operation" id="strongest-operation">—</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-panel gym-panel" aria-labelledby="gym-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Speed training</p>
+          <h2 id="gym-heading">Math Gym progress <span aria-hidden="true">⚡</span></h2>
+        </div>
+        <span class="level-badge" id="grade-badge">Grade —</span>
+      </div>
+
+      <div class="gym-stats" aria-label="Math Gym summary">
+        <article class="gym-stat">
+          <span class="gym-stat-icon" aria-hidden="true">🔄</span>
+          <p class="metric-kicker">Rounds completed</p>
+          <p class="gym-stat-value" id="total-rounds">0</p>
+        </article>
+        <article class="gym-stat">
+          <span class="gym-stat-icon" aria-hidden="true">🏆</span>
+          <p class="metric-kicker">Best score</p>
+          <p class="gym-stat-value" id="best-score">0</p>
+        </article>
+        <article class="gym-stat">
+          <span class="gym-stat-icon" aria-hidden="true">🎯</span>
+          <p class="metric-kicker">Average accuracy</p>
+          <p class="gym-stat-value" id="average-accuracy">0%</p>
+        </article>
+        <article class="gym-stat">
+          <span class="gym-stat-icon" aria-hidden="true">🔥</span>
+          <p class="metric-kicker">Best streak</p>
+          <p class="gym-stat-value" id="best-streak">0</p>
+        </article>
+      </div>
+
+      <div class="dashboard-chart-grid">
+        <article class="chart-card" aria-labelledby="operation-heading">
+          <p class="eyebrow">Operation report</p>
+          <h3 id="operation-heading">See where you shine.</h3>
+          <div class="operation-report" id="operation-report"></div>
+        </article>
+        <article class="chart-card" aria-labelledby="speed-heading">
+          <p class="eyebrow">One-minute speed by date</p>
+          <h3 id="speed-heading">Questions per minute, over time.</h3>
+          <div class="chart-content" id="speed-chart"></div>
+        </article>
+      </div>
+
+      <article class="chart-card performance-card" aria-labelledby="performance-heading">
+        <p class="eyebrow">Overall Math Gym performance</p>
+        <h3 id="performance-heading">Your accuracy across recent rounds.</h3>
+        <div class="chart-content" id="performance-chart"></div>
+      </article>
+    </section>
+    <p class="feedback error" id="global-status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

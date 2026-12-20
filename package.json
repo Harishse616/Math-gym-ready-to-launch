@@ -1,0 +1,16 @@
+{
+  "name": "math-gym",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vercel-ready timed arithmetic practice app",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1"
+  }
+}

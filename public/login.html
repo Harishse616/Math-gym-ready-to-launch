@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Sign in — Math Gym</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/auth.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Math Gym home">
+      <span class="brand-mark" aria-hidden="true">+</span><span>Math Gym</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div id="guest-nav" class="hidden">
+        <a href="/login.html">Sign in</a>
+        <a class="nav-primary" href="/signup.html">Create account</a>
+      </div>
+      <div id="user-nav" class="hidden">
+        <a href="/">Practice</a>
+        <a href="/progress.html">Progress</a>
+        <a href="/profile.html">Profile</a>
+        <button class="nav-button" id="logout-button" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+  <main class="main-narrow">
+    <section class="intro">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in to Math Gym.</h1>
+      <p class="subtitle">Sign in to continue your practice and see your progress.</p>
+    </section>
+    <section class="card">
+      <form class="form-stack" id="login-form">
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <input class="field" id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        </div>
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input class="field" id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+        </div>
+        <button class="primary-button full-button" id="auth-submit" type="submit">Sign in</button>
+        <p class="feedback error" id="auth-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="form-bottom">New to Math Gym? <a class="text-link" href="/signup.html">Create an account</a></p>
+    </section>
+  </main>
+  <p class="feedback error" id="global-status" role="status" aria-live="polite"></p>
+</body>
+</html>

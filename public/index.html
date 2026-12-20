@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Practice — Math Gym</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/question-bank.js" defer></script>
+  <script src="/practice.js" defer></script>
+</head>
+<body data-auth-required="true">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Math Gym home">
+      <span class="brand-mark" aria-hidden="true">+</span><span>Math Gym</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div id="guest-nav" class="hidden">
+        <a href="/login.html">Sign in</a>
+        <a class="nav-primary" href="/signup.html">Create account</a>
+      </div>
+      <div id="user-nav" class="hidden">
+        <a href="/">Practice</a>
+        <a href="/progress.html">Progress</a>
+        <a href="/profile.html">Profile</a>
+        <button class="nav-button" id="logout-button" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-narrow">
+    <section class="intro">
+      <p class="eyebrow">Daily practice</p>
+      <h1 id="welcome">Quick calculations.<br>Sharper thinking.</h1>
+      <p class="subtitle">Every question comes directly from your uploaded Math Gym question bank.</p>
+    </section>
+
+    <section class="card practice-card" aria-label="Calculation practice">
+      <div class="stats stats-three" aria-label="Your round">
+        <div class="stat">
+          <span class="stat-label">Time left</span>
+          <span class="stat-value" id="time">1:00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Correct</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Tried</span>
+          <span class="stat-value" id="attempted">0</span>
+        </div>
+      </div>
+
+      <div class="timer-track" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+        <div class="timer-progress" id="timer-progress"></div>
+      </div>
+
+      <div class="question-area">
+        <p class="prompt" id="prompt">Ready when you are</p>
+        <div class="problem" id="problem" aria-live="polite">—</div>
+        <form class="answer-form" id="answer-form">
+          <label for="answer" hidden>Your answer</label>
+          <input class="answer-input" id="answer" type="number" inputmode="numeric" autocomplete="off" placeholder="Your answer" disabled>
+          <button class="primary-button" id="submit" type="submit" disabled>Submit</button>
+        </form>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card-footer">
+        <p class="helper" id="helper">Change your grade any time from your profile.</p>
+        <button class="secondary-button" id="start" type="button">Start challenge</button>
+      </div>
+    </section>
+    <p class="feedback error" id="global-status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

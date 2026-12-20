@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Your profile — Math Gym</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/profile.js" defer></script>
+</head>
+<body data-auth-required="true">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Math Gym home">
+      <span class="brand-mark" aria-hidden="true">+</span><span>Math Gym</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div id="guest-nav" class="hidden">
+        <a href="/login.html">Sign in</a>
+        <a class="nav-primary" href="/signup.html">Create account</a>
+      </div>
+      <div id="user-nav" class="hidden">
+        <a href="/">Practice</a>
+        <a href="/progress.html">Progress</a>
+        <a href="/profile.html">Profile</a>
+        <button class="nav-button" id="logout-button" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+  <main class="main-narrow">
+    <section class="intro">
+      <p class="eyebrow">Your account</p>
+      <h1>Profile & grade.</h1>
+      <p class="subtitle">Moved up a grade? Update it here any time. Your earlier progress stays saved.</p>
+    </section>
+    <section class="card">
+      <form class="form-stack" id="profile-form">
+        <div class="field-group">
+          <label for="name">Your name</label>
+          <input class="field" id="name" name="name" type="text" autocomplete="name" required minlength="1" maxlength="60">
+        </div>
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <input class="field" id="email" name="email" type="email" readonly>
+          <p class="field-help">Your email is used to sign in.</p>
+        </div>
+        <div class="field-group">
+          <label for="grade">Current grade</label>
+          <select class="field" id="grade" name="grade" required>
+            <option value="1">Grade 1</option>
+            <option value="2">Grade 2</option>
+            <option value="3">Grade 3</option>
+            <option value="4">Grade 4</option>
+            <option value="5">Grade 5</option>
+            <option value="6">Grade 6</option>
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9" disabled>Grade 9 — Coming soon</option>
+            <option value="10" disabled>Grade 10 — Coming soon</option>
+          </select>
+        </div>
+        <button class="primary-button full-button" id="profile-submit" type="submit">Save changes</button>
+        <p class="feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <div class="inline-note">Your saved challenges keep the grade you were in when you completed them, so you can look back at your progress over time.</div>
+    <p class="feedback error" id="global-status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
